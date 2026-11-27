@@ -2,9 +2,9 @@
 
 I'm Okan, an Industrial Mathematics master's student at TU Dortmund. This is my learning journal while following Luke Barousse's [Data Engineer Bootcamp](https://www.youtube.com/watch?v=ol9_NnC9-cc). I wanted somewhere to keep the SQL I actually tried, the ideas that started making sense, and the details I need to revisit.
 
-**Current checkpoint: around 02:00 — foundations, basic SQL, and comparison/logical operators.** The course continues well beyond this point. This repository records practice, not professional data engineering experience or completion of the bootcamp.
+**Topics covered: data engineering foundations, basic SQL, and comparison/logical operators.** The course continues well beyond this point. This repository records practice, not professional data engineering experience or completion of the bootcamp.
 
-![Learning map](assets/diagrams/learning-map.svg)
+![Learning map](assets/diagrams/learning-map.png)
 
 ## Start here
 
@@ -75,6 +75,6 @@ Terminal basics, local DuckDB, VS Code, data modelling and joins are later chapt
 ## Sources and reuse
 
 - Luke Barousse: [video](https://www.youtube.com/watch?v=ol9_NnC9-cc), [SQL course repository](https://github.com/lukebarousse/SQL_Data_Engineering_Course), [course page](https://www.lukebarousse.com/sql-de).
-- Notes are original English summaries based on the transcript through approximately two hours; diagrams are original redrawings. The transcript and course slides are not redistributed.
+- Notes are original English summaries based on the course transcript for the topics covered here; diagrams are original redrawings. The transcript and course slides are not redistributed.
 - Query provenance is documented in [sql/original/README.md](sql/original/README.md). Additional checks and explanations were prepared with AI assistance and verified by executing the notebooks.
 - The course data retains its source terms. No new blanket licence is applied to third-party data or course material.

@@ -1,6 +1,6 @@
 # Basic SQL: getting a result I can explain
 
-Source: [setup and basics, 01:06:01](https://www.youtube.com/watch?v=ol9_NnC9-cc&t=3961s). The [first notebook](../notebooks/01-sql-basics.ipynb) follows my saved Basic Keywords exercises.
+Source: [setup and basics](https://www.youtube.com/watch?v=ol9_NnC9-cc). The [first notebook](../notebooks/01-sql-basics.ipynb) follows my saved Basic Keywords exercises.
 
 ```sql
 SELECT job_id, job_location

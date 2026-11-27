@@ -1,6 +1,6 @@
 # Operators: expressing the condition I mean
 
-Source: [operators and functions chapter, 01:39:28](https://www.youtube.com/watch?v=ol9_NnC9-cc&t=5968s). My checkpoint is around two hours, through the comparison and logical-operator exercises, not the entire chapter.
+Source: [operators and functions chapter](https://www.youtube.com/watch?v=ol9_NnC9-cc). These notes cover the comparison and logical-operator exercises; the rest of the chapter is still ahead.
 
 | Operator | Meaning | Practice example |
 | --- | --- | --- |
@@ -23,16 +23,7 @@ SQL conditions can be true, false or unknown. `WHERE` keeps only true rows. Comp
 
 ## Reading my combined filter
 
-```mermaid
-flowchart TD
-    KEEP[Keep the row] --> BOTH[AND: satisfy both groups]
-    BOTH --> ROLE[OR: role and salary branch]
-    BOTH --> PLACE[OR: location or remote]
-    ROLE --> DE[Data Engineer AND salary 75000 to 100000]
-    ROLE --> DA[Data Analyst AND salary 100000 to 125000]
-    PLACE --> LOC[Location in Bentonville or San Diego]
-    PLACE --> REM[Work-from-home flag is true]
-```
+![Combined SQL filter: role and salary group AND location or remote group](../assets/diagrams/combined-filter.png)
 
 The two role branches belong inside one parenthesised group. The location/remote test is a second group joined with `AND`. Without the grouping, operator precedence can let some rows bypass part of the intended filter.
 
