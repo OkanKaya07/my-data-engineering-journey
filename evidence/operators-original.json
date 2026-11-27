@@ -1,0 +1,13 @@
+[
+  "SELECT \n  job_id,\n  job_title_short,\n  job_location,\n  job_via,\n  salary_year_avg,\nFROM \n  job_postings_fact\nWHERE \n  job_location = 'Anywhere'\n  ",
+  "SELECT \n  job_id,\n  job_title_short,\n  job_location,\n  job_via,\n  salary_year_avg,\n  job_work_from_home,\nFROM \n  job_postings_fact\nWHERE \n  job_work_from_home = True",
+  "SELECT \n  job_id,\n  job_title_short,\n  job_location,\n  job_via,\n  salary_year_avg,\n  job_schedule_type\nFROM \n  job_postings_fact \nWHERE \n  job_schedule_type = 'Contractor'",
+  "SELECT \n  job_id,\n  job_title_short,\n  job_location,\n  job_via,\n  salary_year_avg,\n  job_schedule_type\nFROM \n  job_postings_fact \nWHERE \n  job_schedule_type != 'Contractor'",
+  "SELECT \n  job_id,\n  job_title_short,\n  job_location,\n  job_via,\n  salary_year_avg,\n  job_schedule_type\nFROM \n  job_postings_fact \nWHERE \n  salary_year_avg <= 100000",
+  "SELECT \n  job_id,\n  job_title_short,\n  job_location,\n  job_via,\n  salary_year_avg,\n  job_schedule_type\nFROM \n  job_postings_fact \nWHERE \n  job_title_short = 'Data Engineer' \n  AND  job_work_from_home = True",
+  "SELECT \n  job_id,\n  job_title_short,\n  job_location,\n  job_via,\n  salary_year_avg,\n  job_schedule_type\nFROM \n  job_postings_fact \nWHERE \n  job_title_short = 'Data Engineer' \n  OR job_title_short = 'Senior Data Engineer'\n  ",
+  "SELECT \n  job_id,\n  job_title_short,\n  job_location,\n  job_via,\n  salary_year_avg,\n  job_schedule_type\nFROM \n  job_postings_fact \nWHERE NOT \n  (job_location = 'Anywhere'\n  AND job_work_from_home = FALSE)\n  ",
+  "SELECT \n  job_id,\n  job_title_short,\n  job_location,\n  job_via,\n  salary_year_avg,\nFROM \n  job_postings_fact \nWHERE \n  salary_year_avg BETWEEN  100000 AND 200000 --Inclusive\n  --salary_year_avg > 100_000 AND salary_year_avg < 200_000",
+  "SELECT \n  job_id,\n  job_title_short,\n  job_location,\n  job_via,\n  salary_year_avg,\n  job_schedule_type\nFROM \n  job_postings_fact \nWHERE \n  job_title_short IN ('Data Analyst' , 'Data Engineer' , 'Senior Data Engineer')",
+  "SELECT \n  job_id,\n  job_title_short,\n  job_location,\n  job_via,\n  salary_year_avg,\n  job_schedule_type\nFROM \n  job_postings_fact\nWHERE \n(\n  (job_title_short = 'Data Engineer' AND salary_year_avg BETWEEN  75_000 AND 100_000)\n  OR  \n  (job_title_short = 'Data Analyst' AND salary_year_avg BETWEEN  100_000 AND 125_000)\n)\n  AND \n  (job_location IN ('Bentonville, AR' , 'San Diego, CA')\n  OR\n  job_work_from_home = TRUE)\nORDER BY \n  salary_year_avg DESC "
+]

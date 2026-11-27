@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="370" viewBox="0 0 1200 370" role="img" aria-labelledby="title desc">
+<title id="title">My first two hours of data engineering</title><desc id="desc">A learning map from foundations to SQL basics and operators. Later chapters remain ahead.</desc>
+<rect width="1200" height="370" rx="20" fill="#0f172a"/>
+<g font-family="Segoe UI,Arial,sans-serif"><text x="46" y="55" fill="#67e8f9" font-size="16" letter-spacing="3">LEARNING JOURNAL / OKAN KAYA</text>
+<text x="46" y="105" fill="#f8fafc" font-size="36" font-weight="700">From the big picture to the first SQL filters</text>
+<g fill="#1e293b" stroke="#334155"><rect x="46" y="145" width="340" height="135" rx="12"/><rect x="429" y="145" width="340" height="135" rx="12"/><rect x="812" y="145" width="340" height="135" rx="12"/></g>
+<g fill="#e2e8f0" font-size="24" font-weight="600"><text x="68" y="186">01 / Foundations</text><text x="451" y="186">02 / SQL basics</text><text x="834" y="186">03 / Operators</text></g>
+<g fill="#cbd5e1" font-size="18"><text x="68" y="222">Lifecycle · storage · ETL / ELT</text><text x="68" y="251">Orchestration and reliability</text><text x="451" y="222">SELECT · WHERE · DISTINCT</text><text x="451" y="251">NULL · ORDER BY · LIMIT</text><text x="834" y="222">AND / OR / NOT · BETWEEN</text><text x="834" y="251">IN · grouping · boundaries</text></g>
+<g stroke="#67e8f9" stroke-width="3" fill="none"><path d="M394 212h25m-8-7 8 7-8 7"/><path d="M777 212h25m-8-7 8 7-8 7"/></g>
+<text x="46" y="330" fill="#94a3b8" font-size="18">Checkpoint: around 02:00 / Next: terminal, local DuckDB, VS Code and joins</text></g></svg>

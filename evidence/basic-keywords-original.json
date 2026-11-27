@@ -1,0 +1,14 @@
+[
+  "select * from job_postings_fact",
+  "SELECT \n  job_id,\n  job_location\nFROM \n  job_postings_fact",
+  "SELECT \n  job_id,\n  job_location\nFROM \n  job_postings_fact,\nLIMIT 10",
+  "SELECT DISTINCT \n  job_title_short,\n  job_title\nFROM \n  job_postings_fact",
+  "SELECT \n  job_title_short,\n  job_title,\nFROM \n  job_postings_fact\nWHERE \n  job_title_short = 'Data Engineer' ;\n\n",
+  "SELECT \n  job_title_short,\n  job_title,\n  salary_year_avg\nFROM \n  job_postings_fact\nWHERE \n  salary_year_avg = 100000 ;",
+  "SELECT \n  job_title_short,\n  job_title,\n  salary_year_avg\nFROM \n  job_postings_fact\nWHERE \n  salary_year_avg IS NOT NULL;",
+  "SELECT \n  job_title_short,\n  job_title,\n  salary_year_avg\nFROM \n  job_postings_fact\nWHERE \n  salary_year_avg IS NOT NULL;\n\n\n  -- This is a comment",
+  " /*\n SELECT \n  job_title_short,\n  job_title,\n  salary_year_avg\nFROM \n  job_postings_fact\nWHERE \n  salary_year_avg IS NOT NULL;\n  */\n\n\n  SELECT \n  job_title_short,\n  job_title,\n  salary_year_avg\nFROM \n  job_postings_fact\nWHERE \n  salary_year_avg IS NOT NULL;",
+  "SELECT \n  job_title_short,\n  job_location,\n  job_via,\n  salary_year_avg\nFROM\n  job_postings_fact\nORDER BY \n  salary_year_avg DESC; --Normally ascending order but you can make descending ",
+  "SELECT \n  job_title_short,\n  job_location,\n  job_via,\n  salary_year_avg\nFROM \n  job_postings_fact\nWHERE \n  job_title_short = 'Data Engineer'\nORDER BY \n  salary_year_avg DESC \nLIMIT 10;",
+  "from data_jobs.main.company_dim\nselect\n\tcompany_id,\n\t\"name\",\n\tlink,\n\tlink_google,\n\tthumbnail\nlimit 100"
+]
