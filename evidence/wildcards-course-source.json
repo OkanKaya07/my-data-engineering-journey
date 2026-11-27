@@ -1,0 +1,19 @@
+{
+  "video": "https://www.youtube.com/watch?v=ol9_NnC9-cc",
+  "lesson": "Wildcards & Aliases",
+  "sourceUsed": "YouTube transcript exported through the browser",
+  "topics": [
+    "LIKE with and without wildcards",
+    "underscore matches one character",
+    "percent matches zero or more characters",
+    "column aliases with AS",
+    "table aliases",
+    "optional AS syntax",
+    "combined engineer-title example",
+    "IN does not perform pattern matching"
+  ],
+  "additionalPractice": [
+    "DuckDB ILIKE case handling",
+    "synthetic edge-case examples"
+  ]
+}

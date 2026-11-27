@@ -1,0 +1,26 @@
+[
+  {
+    "name": "case-check",
+    "sql": "-- I checked case handling before searching job titles.\nSELECT\n  'Data Analyst' LIKE '%Analyst%' AS same_case,\n  'Data Analyst' LIKE '%analyst%' AS different_case,\n  'Data Analyst' ILIKE '%analyst%' AS ignore_case;"
+  },
+  {
+    "name": "underscore",
+    "sql": "-- Each underscore matches exactly one character.\n-- Here two underscores stand for a two-character state code.\nSELECT job_id, job_title, job_location\nFROM data_jobs.job_postings_fact\nWHERE job_location LIKE 'Columbus, __'\nORDER BY job_id\nLIMIT 10;"
+  },
+  {
+    "name": "percent",
+    "sql": "-- Percent can match zero, one, or many characters.\n-- This searches the original title, not the cleaned role category.\nSELECT job_id, job_title, job_title_short, job_location\nFROM data_jobs.job_postings_fact\nWHERE job_title LIKE '%Data Analyst%'\nORDER BY job_id\nLIMIT 10;"
+  },
+  {
+    "name": "aliases",
+    "sql": "-- AS changes the output heading; it does not rename the source column.\nSELECT j.job_id AS id,\n       j.job_title AS original_title,\n       j.job_title_short AS category,\n       j.job_location AS location,\n       j.job_via AS platform\nFROM data_jobs.job_postings_fact AS j\nWHERE j.job_title LIKE '%Data Analyst%'\nORDER BY j.job_id\nLIMIT 10;"
+  },
+  {
+    "name": "combined-like",
+    "sql": "-- Lesson-style title filter: group the OR conditions first.\n-- LIKE is case-sensitive here, so these patterns use title case.\nSELECT job_id AS id, job_title AS title,\n       job_location AS location, job_via AS platform\nFROM data_jobs.job_postings_fact\nWHERE (job_title LIKE '%Data%' OR job_title LIKE '%Software%')\n  AND job_title LIKE '%Engineer%'\n  AND NOT (job_title LIKE '%Senior%' OR job_title LIKE '%Sr%')\nORDER BY job_id\nLIMIT 10;"
+  },
+  {
+    "name": "combined-ilike",
+    "sql": "-- Extra DuckDB check: ILIKE also handles different letter cases.\n-- A title filter is only a first pass, not proof of entry-level eligibility.\nSELECT job_id AS id, job_title AS title,\n       job_location AS location, job_via AS platform\nFROM data_jobs.job_postings_fact\nWHERE (job_title ILIKE '%data%' OR job_title ILIKE '%software%')\n  AND job_title ILIKE '%engineer%'\n  AND NOT (job_title ILIKE '%senior%' OR job_title ILIKE '%sr%')\nORDER BY job_id\nLIMIT 10;"
+  }
+]

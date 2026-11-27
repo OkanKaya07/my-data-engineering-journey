@@ -1,0 +1,69 @@
+{
+  "notebookUrl": "https://app.motherduck.com/notebooks/14-wildcards-aliases-my-sql-practice-70e690a1-7c37-4a31-ba23-ddf21340edb7",
+  "runs": [
+    {
+      "name": "percent",
+      "preview": "10 rows returned  in  179ms",
+      "rows": [
+        "4593 Data Analyst Data Analyst New York, NY",
+        "4594 Data Analyst Data Analyst Washington, DC",
+        "4595 Data Analyst Data Analyst Fairfax, VA",
+        "4596 Senior Data Analyst / Platform Experience Senior Data Analyst Worcester, MA",
+        "4597 Data Analyst Data Analyst Sunnyvale, CA",
+        "4598 Jr. Data Analyst Data Analyst Torrance, CA",
+        "4599 Data Analyst Data Analyst San Francisco, CA",
+        "4600 Loyalty Data Analyst III Data Analyst Pleasanton, CA",
+        "4603 Technical Data Analyst / Designer -- 2207/2000 Data Analyst Vandenberg AFB, CA",
+        "4604 Neuroscience Research Data Analyst Data Analyst Stanford, CA"
+      ]
+    },
+    {
+      "name": "aliases",
+      "preview": "10 rows returned  in  170ms",
+      "rows": [
+        "4593 Data Analyst Data Analyst New York, NY via CareerBuilder",
+        "4594 Data Analyst Data Analyst Washington, DC via CareerBuilder",
+        "4595 Data Analyst Data Analyst Fairfax, VA via CareerBuilder",
+        "4596 Senior Data Analyst / Platform Experience Senior Data Analyst Worcester, MA via LinkedIn",
+        "4597 Data Analyst Data Analyst Sunnyvale, CA via CareerBuilder",
+        "4598 Jr. Data Analyst Data Analyst Torrance, CA via Recruit.net",
+        "4599 Data Analyst Data Analyst San Francisco, CA via Jora",
+        "4600 Loyalty Data Analyst III Data Analyst Pleasanton, CA via Recruit.net",
+        "4603 Technical Data Analyst / Designer -- 2207/2000 Data Analyst Vandenberg AFB, CA via Tarta.ai",
+        "4604 Neuroscience Research Data Analyst Data Analyst Stanford, CA via Recruit.net"
+      ]
+    },
+    {
+      "name": "combined-like",
+      "preview": "10 rows returned  in  199ms",
+      "rows": [
+        "4618 Data Engineering Manager Austin, TX via Mendeley",
+        "4656 Stage Data Engineer AWS & Databricks (H/F) Paris, France via Recruit.net",
+        "4658 Data Engineer (H/F) Paris, France via Jobrapido.com",
+        "4664 Data Engineer Strasbourg (F/H) - IBM Interactive Strasbourg, France via Recruit.net",
+        "4665 Data Engineer F/H France via Jobrapido.com",
+        "4666 Stage : Data Engineer H/F Paris, France via Recruit.net",
+        "4668 Data Engineer [10] H/F (CDD) Paris, France via Talent.com",
+        "4670 CDI - Lead Data Engineer (MÃ©dia) (F/H) Paris, France via Recruit.net",
+        "4682 Data Engineer working with OSIsoft PI and other SQL based... Copenhagen, Denmark via BeBee",
+        "4683 Data Engineer Denmark via BeBee"
+      ]
+    },
+    {
+      "name": "combined-ilike",
+      "preview": "10 rows returned  in  285ms",
+      "rows": [
+        "4618 Data Engineering Manager Austin, TX via Mendeley",
+        "4656 Stage Data Engineer AWS & Databricks (H/F) Paris, France via Recruit.net",
+        "4657 DATA ENGINEER CONFIRM (H/F) France via Jobrapido.com",
+        "4658 Data Engineer (H/F) Paris, France via Jobrapido.com",
+        "4664 Data Engineer Strasbourg (F/H) - IBM Interactive Strasbourg, France via Recruit.net",
+        "4665 Data Engineer F/H France via Jobrapido.com",
+        "4666 Stage : Data Engineer H/F Paris, France via Recruit.net",
+        "4668 Data Engineer [10] H/F (CDD) Paris, France via Talent.com",
+        "4670 CDI - Lead Data Engineer (MÃ©dia) (F/H) Paris, France via Recruit.net",
+        "4682 Data Engineer working with OSIsoft PI and other SQL based... Copenhagen, Denmark via BeBee"
+      ]
+    }
+  ]
+}

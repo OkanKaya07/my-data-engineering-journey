@@ -2,7 +2,7 @@
 
 I'm Okan, an Industrial Mathematics master's student at TU Dortmund. This is my learning journal while following Luke Barousse's [Data Engineer Bootcamp](https://www.youtube.com/watch?v=ol9_NnC9-cc). I wanted somewhere to keep the SQL I actually tried, the ideas that started making sense, and the details I need to revisit.
 
-**Topics covered: data engineering foundations, basic SQL, and comparison/logical operators.** The course continues well beyond this point. This repository records practice, not professional data engineering experience or completion of the bootcamp.
+**Topics covered: data engineering foundations, basic SQL, comparison/logical operators, and wildcards/aliases.** The course continues well beyond this point. This repository records practice, not professional data engineering experience or completion of the bootcamp.
 
 ![Learning map](assets/diagrams/learning-map.png)
 
@@ -13,6 +13,7 @@ I'm Okan, an Industrial Mathematics master's student at TU Dortmund. This is my 
 | Data engineering lifecycle, storage, ETL/ELT, undercurrents | [Foundations](notes/01-foundations.md) | Original diagrams in the notes |
 | SELECT, FROM, DISTINCT, WHERE, NULL, ORDER BY, LIMIT | [SQL basics](notes/02-sql-basics.md) | [Executed notebook](notebooks/01-sql-basics.ipynb) · [SQL](sql/practice/01-basics.sql) |
 | Comparisons, AND/OR/NOT, BETWEEN, IN | [Operators](notes/03-operators.md) | [Executed notebook](notebooks/02-operators.ipynb) · [SQL](sql/practice/02-operators.sql) |
+| LIKE, %, _, column/table aliases with AS | [Wildcards & Aliases](notes/04-wildcards-aliases.md) | [Executed notebook](notebooks/03-wildcards-aliases.ipynb) · [SQL](sql/practice/03-wildcards-aliases.sql) |
 
 My [original MotherDuck queries](sql/original/) are preserved separately. The practice versions have clearer formatting, bounded previews, and English explanations. Some examples follow the instructor closely; they are learning exercises rather than an independent analytics project.
 
@@ -47,7 +48,7 @@ The combined filter also runs against the full course database in MotherDuck. Th
 
 ## Run the notebooks
 
-The two notebooks include saved outputs and run without a MotherDuck account. They use DuckDB locally against a **500-row extract** of the course table, ordered by `job_id`. This is a small historical teaching extract, **not a representative sample or a current salary report**. Only seven of its rows have a non-null annual salary.
+The notebooks include saved outputs and run without a MotherDuck account. They use DuckDB locally against a **500-row extract** of the course table, ordered by `job_id`. This is a small historical teaching extract, **not a representative sample or a current salary report**. Only seven of its rows have a non-null annual salary.
 
 From an Anaconda Prompt, open this repository's folder and run:
 
@@ -57,7 +58,7 @@ python scripts/verify.py
 jupyter lab
 ```
 
-Open either file in `notebooks/` and choose **Run → Run All Cells**. The Python setup only connects SQL to DuckDB; it is supporting code, not a claim that I have reached the bootcamp's Python chapters. See [data provenance](data/README.md) for the source and export query.
+Open a file in `notebooks/` and choose **Run → Run All Cells**. The Python setup only connects SQL to DuckDB; it is supporting code, not a claim that I have reached the bootcamp's Python chapters. See [data provenance](data/README.md) for the source and export query.
 
 ## Things I had to be careful about
 
@@ -68,9 +69,15 @@ Open either file in `notebooks/` and choose **Run → Run All Cells**. The Pytho
 - `job_location = 'Anywhere'` and `job_work_from_home = TRUE` check different attributes.
 - `LIMIT` alone does not define a stable row order. The practice queries use explicit ordering where a repeatable preview helps.
 
+## Latest practice: Wildcards & Aliases
+
+I tried searching inside original job titles, matching one character with `_`, and giving results readable names with `AS`. The [new lesson](notes/04-wildcards-aliases.md) includes real MotherDuck screenshots and an executed offline notebook. I also checked why `IN` does not interpret wildcard patterns and why a simple title filter can still return a manager role.
+
+![MotherDuck wildcard search and readable output aliases](assets/screenshots/motherduck-wildcards-aliases.jpg)
+
 ## Next in the course
 
-Terminal basics, local DuckDB, VS Code, data modelling and joins are later chapters. I'll add those after working through them. For now, the lifecycle diagrams are conceptual; no production pipeline is being claimed.
+Arithmetic operators and aggregate functions are the next SQL topics. Terminal basics, local DuckDB, VS Code, data modelling and joins come later. I'll add those after working through them. For now, the lifecycle diagrams are conceptual; no production pipeline is being claimed.
 
 ## Sources and reuse
 

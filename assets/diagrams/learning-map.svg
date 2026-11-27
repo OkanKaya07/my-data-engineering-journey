@@ -6,7 +6,6 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-27T03:58:44.146507</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -30,98 +29,128 @@ z
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 264.24 134.64
-Q 286.2 134.64 305.476718 134.64
-" clip-path="url(#p5ebae7095b)" style="fill: none; stroke: #22d3ee; stroke-width: 2.4; stroke-linecap: round"/>
-    <path d="M 297.476718 130.64
-L 305.476718 134.64
-L 297.476718 138.64
-z
-" clip-path="url(#p5ebae7095b)" style="fill: #22d3ee; stroke: #22d3ee; stroke-width: 2.4; stroke-linecap: round"/>
-   </g>
-   <g id="patch_3">
-    <path d="M 555.84 134.64
-Q 577.8 134.64 597.076718 134.64
-" clip-path="url(#p5ebae7095b)" style="fill: none; stroke: #22d3ee; stroke-width: 2.4; stroke-linecap: round"/>
-    <path d="M 589.076718 130.64
-L 597.076718 134.64
-L 589.076718 138.64
-z
-" clip-path="url(#p5ebae7095b)" style="fill: #22d3ee; stroke: #22d3ee; stroke-width: 2.4; stroke-linecap: round"/>
-   </g>
-   <g id="text_1">
-    <text style="fill: #f1f5f9; font: 700 20px 'DejaVu Sans'; text-anchor: start" x="25.2" y="42.556875" transform="rotate(-0 25.2 42.556875)">From the big picture to the first SQL filters</text>
-   </g>
-   <g id="text_2">
-    <text style="fill: #cbd5e1; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="25.2" y="62.698359" transform="rotate(-0 25.2 62.698359)">LEARNING JOURNAL / OKAN KAYA</text>
-   </g>
-   <g id="patch_4">
-    <path d="M 33.84 93.6
-L 246.96 93.6
-Q 255.6 93.6 255.6 102.24
-L 255.6 167.76
-Q 255.6 176.4 246.96 176.4
+    <path d="M 33.84 97.2
+L 196.56 97.2
+Q 205.2 97.2 205.2 105.84
+L 205.2 167.76
+Q 205.2 176.4 196.56 176.4
 L 33.84 176.4
 Q 25.2 176.4 25.2 167.76
-L 25.2 102.24
-Q 25.2 93.6 33.84 93.6
+L 25.2 105.84
+Q 25.2 97.2 33.84 97.2
 z
-" clip-path="url(#p5ebae7095b)" style="fill: #1e293b; stroke: #475569; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p7ba20231d1)" style="fill: #1e293b; stroke: #475569; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 214.399512 136.8
+Q 221.401679 136.8 225.720564 136.8
+" clip-path="url(#p7ba20231d1)" style="fill: none; stroke: #22d3ee; stroke-width: 2.4; stroke-linecap: round"/>
+    <path d="M 217.720564 132.8
+L 225.720564 136.8
+L 217.720564 140.8
+z
+" clip-path="url(#p7ba20231d1)" style="fill: #22d3ee; stroke: #22d3ee; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 246.24 97.2
+L 408.96 97.2
+Q 417.6 97.2 417.6 105.84
+L 417.6 167.76
+Q 417.6 176.4 408.96 176.4
+L 246.24 176.4
+Q 237.6 176.4 237.6 167.76
+L 237.6 105.84
+Q 237.6 97.2 246.24 97.2
+z
+" clip-path="url(#p7ba20231d1)" style="fill: #1e293b; stroke: #475569; stroke-width: 1.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
-    <path d="M 325.44 93.6
-L 538.56 93.6
-Q 547.2 93.6 547.2 102.24
-L 547.2 167.76
-Q 547.2 176.4 538.56 176.4
-L 325.44 176.4
-Q 316.8 176.4 316.8 167.76
-L 316.8 102.24
-Q 316.8 93.6 325.44 93.6
+    <path d="M 426.799512 136.8
+Q 433.801679 136.8 438.120564 136.8
+" clip-path="url(#p7ba20231d1)" style="fill: none; stroke: #22d3ee; stroke-width: 2.4; stroke-linecap: round"/>
+    <path d="M 430.120564 132.8
+L 438.120564 136.8
+L 430.120564 140.8
 z
-" clip-path="url(#p5ebae7095b)" style="fill: #1e293b; stroke: #475569; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p7ba20231d1)" style="fill: #22d3ee; stroke: #22d3ee; stroke-width: 2.4; stroke-linecap: round"/>
    </g>
    <g id="patch_6">
-    <path d="M 617.04 93.6
-L 830.16 93.6
-Q 838.8 93.6 838.8 102.24
-L 838.8 167.76
-Q 838.8 176.4 830.16 176.4
-L 617.04 176.4
-Q 608.4 176.4 608.4 167.76
-L 608.4 102.24
-Q 608.4 93.6 617.04 93.6
+    <path d="M 458.64 97.2
+L 621.36 97.2
+Q 630 97.2 630 105.84
+L 630 167.76
+Q 630 176.4 621.36 176.4
+L 458.64 176.4
+Q 450 176.4 450 167.76
+L 450 105.84
+Q 450 97.2 458.64 97.2
 z
-" clip-path="url(#p5ebae7095b)" style="fill: #1e293b; stroke: #475569; stroke-width: 1.4; stroke-linejoin: miter"/>
+" clip-path="url(#p7ba20231d1)" style="fill: #1e293b; stroke: #475569; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 639.199512 136.8
+Q 646.201679 136.8 650.520564 136.8
+" clip-path="url(#p7ba20231d1)" style="fill: none; stroke: #22d3ee; stroke-width: 2.4; stroke-linecap: round"/>
+    <path d="M 642.520564 132.8
+L 650.520564 136.8
+L 642.520564 140.8
+z
+" clip-path="url(#p7ba20231d1)" style="fill: #22d3ee; stroke: #22d3ee; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 671.04 97.2
+L 833.76 97.2
+Q 842.4 97.2 842.4 105.84
+L 842.4 167.76
+Q 842.4 176.4 833.76 176.4
+L 671.04 176.4
+Q 662.4 176.4 662.4 167.76
+L 662.4 105.84
+Q 662.4 97.2 671.04 97.2
+z
+" clip-path="url(#p7ba20231d1)" style="fill: #1e293b; stroke: #475569; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #f1f5f9; font: 700 20px 'DejaVu Sans'; text-anchor: start" x="25.2" y="42.556875" transform="rotate(-0 25.2 42.556875)">From the big picture to text-pattern searches</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #cbd5e1; font: 11px 'DejaVu Sans'; text-anchor: start" x="25.2" y="67.398281" transform="rotate(-0 25.2 67.398281)">LEARNING JOURNAL / OKAN KAYA</text>
    </g>
    <g id="text_3">
-    <text style="fill: #cbd5e1; font: 12px 'DejaVu Sans'; text-anchor: start" x="25.2" y="223.2" transform="rotate(-0 25.2 223.2)">Next topics: terminal, local DuckDB, VS Code and joins</text>
+    <text style="fill: #f1f5f9; font: 700 12px 'DejaVu Sans'; text-anchor: middle" x="115.2" y="122.83125" transform="rotate(-0 115.2 122.83125)">01 / Foundations</text>
    </g>
    <g id="text_4">
-    <text style="fill: #f1f5f9; font: 700 12px 'DejaVu Sans'; text-anchor: middle" x="140.4" y="117.79125" transform="rotate(-0 140.4 117.79125)">01 / Foundations</text>
+    <text style="fill: #cbd5e1; font: 10.5px 'DejaVu Sans'" transform="translate(67.218281 144.861738)">Lifecycle · storage</text>
+    <text style="fill: #cbd5e1; font: 10.5px 'DejaVu Sans'" transform="translate(91.917891 159.012949)">ETL / ELT</text>
    </g>
    <g id="text_5">
-    <text style="fill: #cbd5e1; font: 10.5px 'DejaVu Sans'" transform="translate(64.130625 136.221738)">Lifecycle · storage · ETL / ELT</text>
-    <text style="fill: #cbd5e1; font: 10.5px 'DejaVu Sans'" transform="translate(67.064883 150.372949)">Orchestration and reliability</text>
+    <text style="fill: #f1f5f9; font: 700 12px 'DejaVu Sans'; text-anchor: middle" x="327.6" y="122.83125" transform="rotate(-0 327.6 122.83125)">02 / SQL basics</text>
    </g>
    <g id="text_6">
-    <text style="fill: #f1f5f9; font: 700 12px 'DejaVu Sans'; text-anchor: middle" x="432" y="117.79125" transform="rotate(-0 432 117.79125)">02 / SQL basics</text>
+    <text style="fill: #cbd5e1; font: 10.5px 'DejaVu Sans'" transform="translate(283.407305 144.861738)">SELECT · WHERE</text>
+    <text style="fill: #cbd5e1; font: 10.5px 'DejaVu Sans'" transform="translate(281.858555 159.012949)">ORDER BY · LIMIT</text>
    </g>
    <g id="text_7">
-    <text style="fill: #cbd5e1; font: 10.5px 'DejaVu Sans'" transform="translate(358.321992 136.221738)">SELECT · WHERE · DISTINCT</text>
-    <text style="fill: #cbd5e1; font: 10.5px 'DejaVu Sans'" transform="translate(367.632539 150.372949)">NULL · ORDER BY · LIMIT</text>
+    <text style="fill: #f1f5f9; font: 700 12px 'DejaVu Sans'; text-anchor: middle" x="540" y="122.83125" transform="rotate(-0 540 122.83125)">03 / Operators</text>
    </g>
    <g id="text_8">
-    <text style="fill: #f1f5f9; font: 700 12px 'DejaVu Sans'; text-anchor: middle" x="723.6" y="117.79125" transform="rotate(-0 723.6 117.79125)">03 / Operators</text>
+    <text style="fill: #cbd5e1; font: 10.5px 'DejaVu Sans'" transform="translate(499.179609 144.861738)">AND / OR / NOT</text>
+    <text style="fill: #cbd5e1; font: 10.5px 'DejaVu Sans'" transform="translate(503.638828 159.012949)">BETWEEN · IN</text>
    </g>
    <g id="text_9">
-    <text style="fill: #cbd5e1; font: 10.5px 'DejaVu Sans'" transform="translate(651.894844 136.221738)">AND / OR / NOT · BETWEEN</text>
-    <text style="fill: #cbd5e1; font: 10.5px 'DejaVu Sans'" transform="translate(655.416445 150.372949)">IN · grouping · boundaries</text>
+    <text style="fill: #f1f5f9; font: 700 12px 'DejaVu Sans'; text-anchor: middle" x="752.4" y="122.83125" transform="rotate(-0 752.4 122.83125)">04 / Wildcards</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #cbd5e1; font: 10.5px 'DejaVu Sans'" transform="translate(723.541406 144.623027)">LIKE · % · _</text>
+    <text style="fill: #cbd5e1; font: 10.5px 'DejaVu Sans'" transform="translate(686.062969 159.06627)">Column and table aliases</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #cbd5e1; font: 12px 'DejaVu Sans'; text-anchor: start" x="25.2" y="223.2" transform="rotate(-0 25.2 223.2)">Next SQL topics: arithmetic operators and aggregate functions</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p5ebae7095b">
+  <clipPath id="p7ba20231d1">
    <rect x="0" y="0" width="864" height="255.6"/>
   </clipPath>
  </defs>

@@ -1,0 +1,5 @@
+{
+  "notebookUrl": "https://app.motherduck.com/notebooks/wildcards-aliases-column-names-example-fa61995a-6b55-4903-8c0d-8d0172751d96",
+  "sql": "SELECT j.job_id AS id, j.job_title AS original_title, j.job_location AS location, j.job_via AS platform FROM data_jobs.job_postings_fact AS j WHERE j.job_title LIKE '%Data Analyst%' ORDER BY j.job_id LIMIT 10;",
+  "previewRows": 10
+}

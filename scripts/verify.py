@@ -1,4 +1,4 @@
-"""Execute both notebooks and check the bundled learning extract."""
+"""Execute all notebooks and check the bundled learning extract."""
 from pathlib import Path
 import nbformat
 from nbclient import NotebookClient
