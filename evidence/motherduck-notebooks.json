@@ -1,0 +1,115 @@
+{
+  "captured_on": "2026-11-30",
+  "source": "Saved notebook cells read through the MotherDuck interface",
+  "scope": "SQL & Database Setup through Aggregate Functions",
+  "transcript": "https://www.youtube.com/watch?v=ol9_NnC9-cc",
+  "screenshots": "Unretouched application screenshots cropped to remove account controls; no cursor overlay",
+  "notebooks": [
+    {
+      "title": "1.1 SQL & Database Setup",
+      "cells": [
+        "ATTACH 'md:_share/data_jobs/<COURSE_SHARE_ID>';",
+        "-- I selected the course database and previewed the available columns.\n-- This saved cell uses DuckDB's FROM-first syntax.\nfrom data_jobs.main.job_postings_fact\nselect\n\tjob_id,\n\tcompany_id,\n\tjob_title_short,\n\tjob_title,\n\tjob_location,\n\tjob_via,\n\tjob_schedule_type,\n\tjob_work_from_home,\n\tsearch_location,\n\tjob_posted_date,\n\tjob_no_degree_mention,\n\tjob_health_insurance,\n\tjob_country,\n\tsalary_rate,\n\tsalary_year_avg,\n\tsalary_hour_avg\nlimit 100"
+      ],
+      "public_setup_share_placeholder": true,
+      "screenshots": [
+        "motherduck-setup.png"
+      ]
+    },
+    {
+      "title": "1.2 Basic Keywords",
+      "cells": [
+        "-- I learned to select columns, filter rows and sort a result.\n-- LIMIT controls the preview size; it does not count the full table.\nselect * from job_postings_fact",
+        "SELECT \n  job_id,\n  job_location\nFROM \n  job_postings_fact",
+        "-- LIMIT follows the table name without a comma.\nSELECT \n  job_id,\n  job_location\nFROM \n  job_postings_fact\nLIMIT 10",
+        "SELECT DISTINCT \n  job_title_short,\n  job_title\nFROM \n  job_postings_fact",
+        "SELECT \n  job_title_short,\n  job_title,\nFROM \n  job_postings_fact\nWHERE \n  job_title_short = 'Data Engineer' ;\n",
+        "SELECT \n  job_title_short,\n  job_title,\n  salary_year_avg\nFROM \n  job_postings_fact\nWHERE \n  salary_year_avg = 100000 ;",
+        "SELECT \n  job_title_short,\n  job_title,\n  salary_year_avg\nFROM \n  job_postings_fact\nWHERE \n  salary_year_avg IS NOT NULL;",
+        "SELECT \n  job_title_short,\n  job_title,\n  salary_year_avg\nFROM \n  job_postings_fact\nWHERE \n  salary_year_avg IS NOT NULL;\n\n\n  -- This is a comment",
+        " /*\n SELECT \n  job_title_short,\n  job_title,\n  salary_year_avg\nFROM \n  job_postings_fact\nWHERE \n  salary_year_avg IS NOT NULL;\n  */\n\n\n  SELECT \n  job_title_short,\n  job_title,\n  salary_year_avg\nFROM \n  job_postings_fact\nWHERE \n  salary_year_avg IS NOT NULL;",
+        "SELECT \n  job_title_short,\n  job_location,\n  job_via,\n  salary_year_avg\nFROM\n  job_postings_fact\nORDER BY \n  salary_year_avg DESC; --Normally ascending order but you can make descending ",
+        "SELECT \n  job_title_short,\n  job_location,\n  job_via,\n  salary_year_avg\nFROM \n  job_postings_fact\nWHERE \n  job_title_short = 'Data Engineer'\nORDER BY \n  salary_year_avg DESC \nLIMIT 10;",
+        "from data_jobs.main.company_dim\nselect\n\tcompany_id,\n\t\"name\",\n\tlink,\n\tlink_google,\n\tthumbnail\nlimit 100"
+      ],
+      "public_setup_share_placeholder": false,
+      "screenshots": [
+        "motherduck-basic-keywords.png"
+      ]
+    },
+    {
+      "title": "1.3 Operators",
+      "cells": [
+        "-- I practised comparisons and combined conditions with AND, OR and NOT.\n-- I use parentheses to make the intended grouping clear.\nSELECT \n  job_id,\n  job_title_short,\n  job_location,\n  job_via,\n  salary_year_avg,\nFROM \n  job_postings_fact\nWHERE \n  job_location = 'Anywhere'",
+        "SELECT \n  job_id,\n  job_title_short,\n  job_location,\n  job_via,\n  salary_year_avg,\n  job_work_from_home,\nFROM \n  job_postings_fact\nWHERE \n  job_work_from_home = True",
+        "SELECT \n  job_id,\n  job_title_short,\n  job_location,\n  job_via,\n  salary_year_avg,\n  job_schedule_type\nFROM \n  job_postings_fact \nWHERE \n  job_schedule_type = 'Contractor'",
+        "SELECT \n  job_id,\n  job_title_short,\n  job_location,\n  job_via,\n  salary_year_avg,\n  job_schedule_type\nFROM \n  job_postings_fact \nWHERE \n  job_schedule_type != 'Contractor'",
+        "SELECT \n  job_id,\n  job_title_short,\n  job_location,\n  job_via,\n  salary_year_avg,\n  job_schedule_type\nFROM \n  job_postings_fact \nWHERE \n  salary_year_avg <= 100000",
+        "SELECT \n  job_id,\n  job_title_short,\n  job_location,\n  job_via,\n  salary_year_avg,\n  job_schedule_type\nFROM \n  job_postings_fact \nWHERE \n  job_title_short = 'Data Engineer' \n  AND  job_work_from_home = True",
+        "SELECT \n  job_id,\n  job_title_short,\n  job_location,\n  job_via,\n  salary_year_avg,\n  job_schedule_type\nFROM \n  job_postings_fact \nWHERE \n  job_title_short = 'Data Engineer' \n  OR job_title_short = 'Senior Data Engineer'\n  ",
+        "SELECT \n  job_id,\n  job_title_short,\n  job_location,\n  job_via,\n  salary_year_avg,\n  job_schedule_type\nFROM \n  job_postings_fact \nWHERE NOT \n  (job_location = 'Anywhere'\n  AND job_work_from_home = FALSE)\n  ",
+        "SELECT \n  job_id,\n  job_title_short,\n  job_location,\n  job_via,\n  salary_year_avg,\nFROM \n  job_postings_fact \nWHERE \n  salary_year_avg BETWEEN  100000 AND 200000 --Inclusive\n  --salary_year_avg > 100_000 AND salary_year_avg < 200_000",
+        "SELECT \n  job_id,\n  job_title_short,\n  job_location,\n  job_via,\n  salary_year_avg,\n  job_schedule_type\nFROM \n  job_postings_fact \nWHERE \n  job_title_short IN ('Data Analyst' , 'Data Engineer' , 'Senior Data Engineer')",
+        "SELECT \n  job_id,\n  job_title_short,\n  job_location,\n  job_via,\n  salary_year_avg,\n  job_schedule_type\nFROM \n  job_postings_fact\nWHERE \n(\n  (job_title_short = 'Data Engineer' AND salary_year_avg BETWEEN  75_000 AND 100_000)\n  OR  \n  (job_title_short = 'Data Analyst' AND salary_year_avg BETWEEN  100_000 AND 125_000)\n)\n  AND \n  (job_location IN ('Bentonville, AR' , 'San Diego, CA')\n  OR\n  job_work_from_home = TRUE)\nORDER BY \n  salary_year_avg DESC ",
+        "-- Role-specific salary ranges, with a city or remote condition.\nSELECT \n  job_id,\n  job_title_short,\n  job_location,\n  salary_year_avg\nFROM \n  data_jobs.job_postings_fact\nWHERE \n(\n  (job_title_short = 'Data Engineer' AND salary_year_avg BETWEEN 75000 AND 100000)\n  OR\n  (job_title_short = 'Data Analyst' AND salary_year_avg BETWEEN 100000 AND 125000)\n)\nAND \n(\n  job_location IN ('Bentonville, AR', 'San Diego, CA')\n  OR job_work_from_home = TRUE\n)\nORDER BY \n  salary_year_avg DESC,\n  job_id\nLIMIT 20;"
+      ],
+      "public_setup_share_placeholder": false,
+      "screenshots": [
+        "motherduck-operators.png",
+        "motherduck-operators-result.png"
+      ]
+    },
+    {
+      "title": "1.4 Wildcards & Aliases",
+      "cells": [
+        "-- Each underscore matches exactly one character.\n-- Here two underscores stand for a two-character state code.\nSELECT \njob_id, \njob_title, \njob_location\nFROM \njob_postings_fact\nWHERE \njob_location LIKE 'Columbus, __'\nORDER BY job_id\n",
+        "-- Percent can match zero, one, or many characters.\n-- This searches the original title, not the cleaned role category.\nSELECT \njob_id, \njob_title, \njob_title_short, \njob_location\nFROM \njob_postings_fact\nWHERE \njob_title LIKE '%Data Analyst%'\nORDER BY job_id\n",
+        "-- AS changes the output heading; it does not rename the source column.\nSELECT \njob_id AS id,\njob_title AS original_title,\njob_title_short AS category,\njob_location AS location,\njob_via AS platform\nFROM \njob_postings_fact \nWHERE \njob_title LIKE '%Data Analyst%'",
+        "-- Lesson-style title filter: group the OR conditions first.\n-- LIKE is case-sensitive here, so these patterns use title case.\nSELECT \njob_id AS id, \njob_title AS title,\njob_location AS location, \njob_via AS platform\nFROM \njob_postings_fact\nWHERE \n(job_title LIKE '%Data%' OR job_title LIKE '%Software%')\n  AND job_title LIKE '%Engineer%'\n  AND NOT (job_title LIKE '%Senior%' OR job_title LIKE '%Sr%')\n"
+      ],
+      "public_setup_share_placeholder": false,
+      "screenshots": [
+        "motherduck-wildcards.png"
+      ]
+    },
+    {
+      "title": "1.5 Arithmetic Operators",
+      "cells": [
+        "-- I used SELECT as a calculator before applying the operators to columns.\nSELECT 11+2",
+        "SELECT 11-2",
+        "SELECT 11^2",
+        "SELECT 11 % 2   ",
+        "SELECT 11/2",
+        "SELECT 11//2",
+        "SELECT 11*2",
+        "SELECT (222+78)/2",
+        "SELECT \njob_id,\njob_title_short,\nsalary_hour_avg - 5 AS salary_hour_min,\nsalary_hour_avg,\nsalary_hour_avg + 5 AS salary_hour_max,\nFROM \njob_postings_fact\nWHERE \nsalary_hour_avg IS NOT NULL ",
+        "-- I used multiplication to practise a hypothetical 20% salary band.\n-- These calculated bounds are not the original advertised salary range.\nSELECT \njob_id,\njob_title_short,\nsalary_hour_avg * .80 AS salary_hour_min,\nsalary_hour_avg,\nsalary_hour_avg * 1.2 AS salary_hour_max,\nFROM \njob_postings_fact\nWHERE \nsalary_hour_avg IS NOT NULL ",
+        "SELECT \njob_id,\njob_title_short,\nsalary_hour_avg,\nsalary_year_avg / (52*40) AS hourly_year_salary\nFROM \njob_postings_fact\nWHERE \nsalary_year_avg IS NOT NULL OR  salary_hour_avg IS NOT NULL ",
+        "SELECT \njob_id,\njob_title_short,\nsalary_year_avg \nFROM \njob_postings_fact\nWHERE \nsalary_year_avg IS NOT NULL\nAND salary_year_avg % 1000 = 0 "
+      ],
+      "public_setup_share_placeholder": false,
+      "screenshots": [
+        "motherduck-arithmetic.png"
+      ]
+    },
+    {
+      "title": "1.6 Aggregate Functions",
+      "cells": [
+        "-- I learned that COUNT(*) includes every matching row.\n-- COUNT(salary_year_avg) only counts recorded annual salaries.\nSELECT \n  COUNT(*)\nFROM \n  job_postings_fact\nWHERE \n  job_title_short = 'Data Engineer'",
+        "SELECT \n  COUNT(salary_year_avg)\nFROM \n  job_postings_fact\nWHERE \n  job_title_short = 'Data Engineer'",
+        "SELECT \n  COUNT(DISTINCT job_title_short)\nFROM \n  job_postings_fact",
+        "SELECT \n  SUM(salary_year_avg) / COUNT(salary_year_avg)\nFROM \n  job_postings_fact",
+        "SELECT \n  AVG(salary_year_avg),\n  SUM(salary_year_avg) / COUNT(salary_year_avg)\nFROM \n  job_postings_fact",
+        "SELECT \n  job_country,\n  job_title_short,\n  AVG(salary_year_avg) AS avg_salary\nFROM \n  job_postings_fact \nGROUP BY \n  job_country,\n  job_title_short\nORDER BY \n  avg_salary DESC ",
+        "SELECT \n  job_country,\n  job_title_short,\n  MIN(salary_year_avg) AS min_salary,\n  AVG(salary_year_avg) AS avg_salary,\n  MAX(salary_year_avg) AS max_salary\nFROM \n  job_postings_fact \nGROUP BY ALL \nORDER BY \n  avg_salary DESC ",
+        "SELECT \n  job_title_short,\n  AVG(salary_year_avg) AS avg_salary,\n  MEDIAN(salary_year_avg) AS median_salary,\n  MAX(salary_year_avg) AS max_salary\nFROM \n  job_postings_fact \nGROUP BY \n  job_title_short\nORDER BY \n  avg_salary DESC ",
+        "SELECT \n  job_title_short,\n  AVG(salary_year_avg) AS avg_salary,\n  MEDIAN(salary_year_avg) AS median_salary,\n  MAX(salary_year_avg) AS max_salary\nFROM \n  job_postings_fact \nGROUP BY \n  job_title_short\nHAVING \n  median_salary > 100_000\nORDER BY \n  avg_salary DESC "
+      ],
+      "public_setup_share_placeholder": false,
+      "screenshots": [
+        "motherduck-aggregate-counts.png"
+      ]
+    }
+  ]
+}
