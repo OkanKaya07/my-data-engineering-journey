@@ -31,8 +31,6 @@ LIMIT 10;
 
 The real preview included locations such as **Columbus, OH**, **Columbus, GA**, and **Columbus, NC**. That made the two underscores easier to understand than just reading their definition. These are ten preview rows, not the total number of matching postings.
 
-![MotherDuck underscore query and actual city results](../assets/screenshots/motherduck-wildcards-underscore.jpg)
-
 ### 2. Find a phrase inside an original title
 
 ```sql
@@ -59,8 +57,6 @@ LIMIT 10;
 ```
 
 Here `original_title` is a column alias and `j` is a table alias. I am naming the result, not renaming the stored column. The `j.` prefix says which table supplies a column; it becomes more useful when several tables are involved. For now, I am still using one table.
-
-![MotherDuck column and table aliases with renamed result headings](../assets/screenshots/motherduck-wildcards-aliases.jpg)
 
 The lesson also shows aliases without `AS`, such as `SELECT job_id id`. That works in this example, but I prefer keeping `AS` so the intention is obvious.
 
@@ -90,8 +86,6 @@ ORDER BY job_id
 LIMIT 10;
 ```
 
-![MotherDuck combined pattern filter, aliases and real results](../assets/screenshots/motherduck-wildcards-combined-ilike.jpg)
-
 One limitation is visible in the actual result: **Data Engineering Manager** passes this filter. Also, a broad `%sr%` exclusion can catch a title mentioning **SRE**. This is a useful text-search exercise, not proof that every returned job is junior or suitable for a student. The notebook uses invented titles to make those edge cases explicit.
 
 ## Two details I do not want to mix up
@@ -102,9 +96,9 @@ Missing text is another boundary: `NULL LIKE '%Data%'` is unknown, so it is not 
 
 ## Repeating this offline
 
-The MotherDuck screenshots use the full course table. The portable notebook uses the existing **500-row extract**, which has **0** matching Columbus rows and **119** titles matching `%Data Analyst%`. An empty offline city result is therefore expected; it is not a failed query. All job previews are bounded, and synthetic teaching strings are clearly separated from course records.
+The [portable notebook](../notebooks/03-wildcards-aliases.ipynb) uses the committed **500-row extract**. It has **0** matching Columbus rows and **119** titles matching `%Data Analyst%`; the earlier cloud examples described the full course table. Empty offline city results are expected. The [VS Code query view](../assets/screenshots/vscode-query.png) shows an actual result from this extract.
 
-The screenshots are actual browser captures with no visible pointer. The full-cloud SQL is in [04-motherduck-wildcards.sql](../sql/practice/04-motherduck-wildcards.sql); the local examples are in [03-wildcards-aliases.sql](../sql/practice/03-wildcards-aliases.sql).
+The full-cloud SQL remains in [04-motherduck-wildcards.sql](../sql/practice/04-motherduck-wildcards.sql); local examples are in [03-wildcards-aliases.sql](../sql/practice/03-wildcards-aliases.sql). The additional chart is a teaching exercise, not a salary or job-market report.
 
 Sources: [course video](https://www.youtube.com/watch?v=ol9_NnC9-cc), [official lesson outline](https://www.lukebarousse.com/sql-de), and the DuckDB reference linked above. These are original learning notes and worked exercises; the transcript is not redistributed.
 

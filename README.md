@@ -36,15 +36,15 @@ LIMIT 20;
 
 The notebook explains this filter step by step. An empty result on the small offline extract is a valid result; it does not mean the complete course database has no matches.
 
-## What the working environment looks like
+## SQL and charts in VS Code
 
-The screenshots are actual MotherDuck captures, cropped to the application content with the pointer outside the captured area. The extract screenshot shows the query used to make the offline notebooks reproducible.
+Open this repository in VS Code with the Microsoft Python and Jupyter extensions. Select your Python kernel and choose **Run All** in a notebook. The saved outputs are from the 500-row historical offline extract, not the full MotherDuck database. No cloud account is needed.
 
-![MotherDuck SQL and actual course-data results](assets/screenshots/motherduck-course-extract.png)
+The [SQL and chart notebook](notebooks/04-vscode-results.ipynb) shows an actual wildcard query result and an additional count chart. Title matches can overlap; the chart is practice on a small extract, not a job-market estimate.
 
-The combined filter also runs against the full course database in MotherDuck. This screenshot shows a 20-row preview, so its results differ from the 500-row offline extract.
+![SQL query and result in VS Code](assets/screenshots/vscode-query.png)
 
-![Combined operator query and full-course preview](assets/screenshots/motherduck-operators.png)
+![SQL counts plotted in VS Code](assets/screenshots/vscode-chart.png)
 
 ## Run the notebooks
 
@@ -55,10 +55,9 @@ From an Anaconda Prompt, open this repository's folder and run:
 ```sh
 python -m pip install -r requirements.txt
 python scripts/verify.py
-jupyter lab
 ```
 
-Open a file in `notebooks/` and choose **Run → Run All Cells**. The Python setup only connects SQL to DuckDB; it is supporting code, not a claim that I have reached the bootcamp's Python chapters. See [data provenance](data/README.md) for the source and export query.
+Open the repository folder in VS Code, then open a file in `notebooks/` and choose **Run All** in VS Code. The Python setup only connects SQL to DuckDB; it is supporting code, not a claim that I have reached the bootcamp's Python chapters. See [data provenance](data/README.md) for the source and export query.
 
 ## Things I had to be careful about
 
@@ -71,13 +70,11 @@ Open a file in `notebooks/` and choose **Run → Run All Cells**. The Python set
 
 ## Latest practice: Wildcards & Aliases
 
-I tried searching inside original job titles, matching one character with `_`, and giving results readable names with `AS`. The [new lesson](notes/04-wildcards-aliases.md) includes real MotherDuck screenshots and an executed offline notebook. I also checked why `IN` does not interpret wildcard patterns and why a simple title filter can still return a manager role.
-
-![MotherDuck wildcard search and readable output aliases](assets/screenshots/motherduck-wildcards-aliases.jpg)
+I tried matching parts of original job titles with `%`, matching exactly one character with `_`, and naming result columns with `AS`. The [lesson](notes/04-wildcards-aliases.md) and [executed notebook](notebooks/03-wildcards-aliases.ipynb) explain why `IN` treats patterns literally and why a title filter can still include manager roles.
 
 ## Next in the course
 
-Arithmetic operators and aggregate functions are the next SQL topics. Terminal basics, local DuckDB, VS Code, data modelling and joins come later. I'll add those after working through them. For now, the lifecycle diagrams are conceptual; no production pipeline is being claimed.
+Arithmetic operators and aggregate functions are the next SQL topics in the course. I am using local DuckDB and VS Code to repeat the earlier exercises; terminal basics, data modelling and joins are still ahead. I'll add those after working through them. For now, the lifecycle diagrams are conceptual; no production pipeline is being claimed.
 
 ## Sources and reuse
 
