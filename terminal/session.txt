@@ -1,0 +1,27 @@
+Git Bash: directory and file practice
+GNU bash, version 5.3.15(2)-release (x86_64-pc-cygwin)
+git version 2.56.1.windows.1
++ pwd
+/tmp/sql-terminal-practice.qoZ0em
++ mkdir practice
++ cd practice
++ touch notes.txt
++ echo 'Learning SQL'
++ echo 'Practising Bash'
++ cat notes.txt
+Learning SQL
+Practising Bash
++ head -n 1 notes.txt
+Learning SQL
++ ls -a
+.
+..
+notes.txt
+++ cat notes.txt
++ test $'Learning SQL\nPractising Bash' = $'Learning SQL\nPractising Bash'
++ rm notes.txt
++ cd ..
++ rmdir practice
++ test '!' -e practice
++ set +x
+PASS: file contents checked; scratch directory removed.

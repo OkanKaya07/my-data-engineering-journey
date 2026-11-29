@@ -2,7 +2,7 @@
 
 I'm Okan, an Industrial Mathematics master's student at TU Dortmund. This is my learning journal while following Luke Barousse's [Data Engineer Bootcamp](https://www.youtube.com/watch?v=ol9_NnC9-cc). I wanted somewhere to keep the SQL I actually tried, the ideas that started making sense, and the details I need to revisit.
 
-**Topics covered: data engineering foundations, basic SQL, comparison/logical operators, and wildcards/aliases.** The course continues well beyond this point. This repository records practice, not professional data engineering experience or completion of the bootcamp.
+**Topics covered: data engineering foundations, basic SQL, comparison/logical operators, wildcards/aliases, arithmetic operators, aggregate functions, and terminal basics in Git Bash.** The course continues well beyond this point. This repository records practice, not professional data engineering experience or completion of the bootcamp.
 
 ![Learning map](assets/diagrams/learning-map.png)
 
@@ -14,6 +14,9 @@ I'm Okan, an Industrial Mathematics master's student at TU Dortmund. This is my 
 | SELECT, FROM, DISTINCT, WHERE, NULL, ORDER BY, LIMIT | [SQL basics](notes/02-sql-basics.md) | [Executed notebook](notebooks/01-sql-basics.ipynb) · [SQL](sql/practice/01-basics.sql) |
 | Comparisons, AND/OR/NOT, BETWEEN, IN | [Operators](notes/03-operators.md) | [Executed notebook](notebooks/02-operators.ipynb) · [SQL](sql/practice/02-operators.sql) |
 | LIKE, %, _, column/table aliases with AS | [Wildcards & Aliases](notes/04-wildcards-aliases.md) | [Executed notebook](notebooks/03-wildcards-aliases.ipynb) · [SQL](sql/practice/03-wildcards-aliases.sql) |
+| Arithmetic, scenario bands, division and modulus | [Arithmetic operators](notes/05-arithmetic-operators.md) | [Executed notebook](notebooks/05-arithmetic-operators.ipynb) · [SQL](sql/practice/04-arithmetic.sql) |
+| COUNT, SUM, AVG, MIN/MAX, MEDIAN, GROUP BY, HAVING | [Aggregate functions](notes/06-aggregate-functions.md) | [Executed notebook](notebooks/06-aggregate-functions.ipynb) · [SQL](sql/practice/05-aggregates.sql) |
+| Paths, files, redirection, command options | [Terminal & Git Bash](notes/07-terminal-git-bash.md) | [Script](terminal/practice.sh) · [Actual session](terminal/session.txt) |
 
 My [original MotherDuck queries](sql/original/) are preserved separately. The practice versions have clearer formatting, bounded previews, and English explanations. Some examples follow the instructor closely; they are learning exercises rather than an independent analytics project.
 
@@ -68,13 +71,21 @@ Open the repository folder in VS Code, then open a file in `notebooks/` and choo
 - `job_location = 'Anywhere'` and `job_work_from_home = TRUE` check different attributes.
 - `LIMIT` alone does not define a stable row order. The practice queries use explicit ordering where a repeatable preview helps.
 
-## Latest practice: Wildcards & Aliases
+## Latest practice: calculations, summaries and the terminal
 
-I tried matching parts of original job titles with `%`, matching exactly one character with `_`, and naming result columns with `AS`. The [lesson](notes/04-wildcards-aliases.md) and [executed notebook](notebooks/03-wildcards-aliases.ipynb) explain why `IN` treats patterns literally and why a title filter can still include manager roles.
+I worked through my saved **Arithmetic Operators** and **Aggregate Functions** notebooks in MotherDuck. The new notes explain the calculations, why missing salaries change a count, and how `HAVING` filters groups. The original queries remain separate from the offline practice versions.
+
+![Arithmetic executed in MotherDuck](assets/screenshots/motherduck-arithmetic.png)
+
+![Aggregate query and its result in MotherDuck](assets/screenshots/motherduck-aggregate-having.png)
+
+These screenshots show real runs against the full historical course database. Offline notebook results use the smaller extract and differ. The hourly calculation and mean/median teaching fixtures are explicitly synthetic, because the extract does not include every source column.
+
+I also practised creating and reading files in **Git Bash**, including the difference between `>` and `>>`. The [terminal notes](notes/07-terminal-git-bash.md) link the runnable script and real output log.
 
 ## Next in the course
 
-Arithmetic operators and aggregate functions are the next SQL topics in the course. I am using local DuckDB and VS Code to repeat the earlier exercises; terminal basics, data modelling and joins are still ahead. I'll add those after working through them. For now, the lifecycle diagrams are conceptual; no production pipeline is being claimed.
+**Local DuckDB** is the next full lesson. I have reached its introduction; installation and connection to MotherDuck still need a full walkthrough. Data modelling, joins and later projects are ahead. The Python-backed offline notebooks and VS Code screenshots are supporting practice, not a claim to have completed those later course chapters.
 
 ## Sources and reuse
 

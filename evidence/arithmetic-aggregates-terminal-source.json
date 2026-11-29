@@ -1,0 +1,28 @@
+{
+  "source": "https://www.youtube.com/watch?v=ol9_NnC9-cc",
+  "source_used": "English video transcript exported through the browser and read locally; original summaries only",
+  "topics": [
+    "Arithmetic Operators",
+    "Aggregate Functions",
+    "Terminal Intro"
+  ],
+  "next_full_lesson": "Local DuckDB",
+  "motherduck_notebooks": [
+    "1.5 Arithmetic Operators",
+    "1.6 Aggregate Functions"
+  ],
+  "cloud_counts_observed": {
+    "data_engineer_rows": 391957,
+    "data_engineer_annual_salary_values": 10551
+  },
+  "offline_source": "data/job_postings_sample.csv",
+  "offline_sha256": "ba9f5a3fe41f81b90d9037f6cad34055bae7260ad49dde7f2e967817d5be60ce",
+  "offline_limitations": [
+    "500 rows ordered by job_id, not random",
+    "7 non-null annual salaries",
+    "No hourly salary or country columns",
+    "Synthetic fixtures clearly labelled in notebooks"
+  ],
+  "screenshots": "Actual application captures; no cursor overlay",
+  "recorded_on": "2026-11-29"
+}

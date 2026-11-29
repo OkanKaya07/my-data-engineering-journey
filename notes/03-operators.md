@@ -1,6 +1,6 @@
 # Operators: expressing the condition I mean
 
-Source: [operators and functions chapter](https://www.youtube.com/watch?v=ol9_NnC9-cc). These notes cover the comparison and logical-operator exercises; the rest of the chapter is still ahead.
+Source: [operators and functions chapter](https://www.youtube.com/watch?v=ol9_NnC9-cc). These notes cover the comparison and logical-operator exercises; arithmetic and aggregate functions now have their own linked lessons in the repository index.
 
 | Operator | Meaning | Practice example |
 | --- | --- | --- |

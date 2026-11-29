@@ -1,0 +1,11 @@
+[
+  "SELECT \n  COUNT(*)\nFROM \n  job_postings_fact\nWHERE \n  job_title_short = 'Data Engineer'",
+  "SELECT \n  COUNT(salary_year_avg)\nFROM \n  job_postings_fact\nWHERE \n  job_title_short = 'Data Engineer'",
+  "SELECT \n  COUNT(DISTINCT job_title_short)\nFROM \n  job_postings_fact",
+  "SELECT \n  SUM(salary_year_avg) / COUNT(salary_year_avg)\nFROM \n  job_postings_fact",
+  "SELECT \n  AVG(salary_year_avg),\n  SUM(salary_year_avg) / COUNT(salary_year_avg)\nFROM \n  job_postings_fact",
+  "SELECT \n  job_country,\n  job_title_short,\n  AVG(salary_year_avg) AS avg_salary\nFROM \n  job_postings_fact \nGROUP BY \n  job_country,\n  job_title_short\nORDER BY \n  avg_salary DESC",
+  "SELECT \n  job_country,\n  job_title_short,\n  MIN(salary_year_avg) AS min_salary,\n  AVG(salary_year_avg) AS avg_salary,\n  MAX(salary_year_avg) AS max_salary\nFROM \n  job_postings_fact \nGROUP BY ALL \nORDER BY \n  avg_salary DESC",
+  "SELECT \n  job_title_short,\n  AVG(salary_year_avg) AS avg_salary,\n  MEDIAN(salary_year_avg) AS median_salary,\n  MAX(salary_year_avg) AS max_salary\nFROM \n  job_postings_fact \nGROUP BY \n  job_title_short\nORDER BY \n  avg_salary DESC",
+  "SELECT \n  job_title_short,\n  AVG(salary_year_avg) AS avg_salary,\n  MEDIAN(salary_year_avg) AS median_salary,\n  MAX(salary_year_avg) AS max_salary\nFROM \n  job_postings_fact \nGROUP BY \n  job_title_short\nHAVING \n  median_salary > 100_000\nORDER BY \n  avg_salary DESC"
+]
