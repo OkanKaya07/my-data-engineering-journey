@@ -73,7 +73,7 @@ python scripts/run_vscode_intro.py
 
 This small supporting Python script calls the real DuckDB CLI, runs the same SQL, prints the output and saves it in `evidence/`. It uses Python's standard library only. It is an alternative verification route, not a new Python course lesson. With the Microsoft Python and Python Debugger extensions and a selected Python interpreter, the supplied VS Code launch configuration runs it in the Debug Console with `F5`.
 
-For this recorded run, the CLI runner was executed outside the editor and its saved output was opened in VS Code. Workspace Trust still required manual approval, so execution through VS Code's debugger and the interactive selection shortcut have not yet been verified. The screenshots show the editor and saved output, not a live integrated-terminal session.
+After approving Workspace Trust manually, I also ran the supplied launch configuration with F5 in VS Code. The Debug Console displayed the expected five analyst rows and the saved-output confirmation. The interactive Shift+Enter terminal selection workflow is configured but has not been verified.
 
 ## MotherDuck: the connection limit I encountered
 
@@ -105,3 +105,5 @@ The captures below show the actual local VS Code workspace. The saved CLI output
 ![SQL file in VS Code](../assets/screenshots/vscode-intro-editor.png)
 
 ![DuckDB execution output displayed in VS Code](../assets/screenshots/vscode-intro-output.png)
+
+![SQL executed from VS Code with actual Debug Console results](../assets/screenshots/vscode-intro-debug-console.png)
