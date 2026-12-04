@@ -107,3 +107,11 @@ The captures below show the actual local VS Code workspace. The saved CLI output
 ![DuckDB execution output displayed in VS Code](../assets/screenshots/vscode-intro-output.png)
 
 ![SQL executed from VS Code with actual Debug Console results](../assets/screenshots/vscode-intro-debug-console.png)
+
+## Saving my work to GitHub from VS Code
+
+For this update I used VS Code's Source Control interface. **Stage Changes** corresponds to `git add`, **Commit** records the staged changes, and **Push** sends the commit to GitHub. These are GUI actions, not commands typed in the integrated terminal. The earlier SQL lesson commits were uploaded through an external command tool.
+
+My sequence is: review the changed files, stage only the intended files, write a message describing the change, commit, and push. A saved file is not automatically committed, and a local commit is not automatically on GitHub.
+
+![Reviewing and staging the lesson in VS Code Source Control](../assets/screenshots/vscode-source-control.png)
