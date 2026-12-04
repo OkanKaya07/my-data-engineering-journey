@@ -115,3 +115,5 @@ For this update I used VS Code's Source Control interface. **Stage Changes** cor
 My sequence is: review the changed files, stage only the intended files, write a message describing the change, commit, and push. A saved file is not automatically committed, and a local commit is not automatically on GitHub.
 
 ![Reviewing and staging the lesson in VS Code Source Control](../assets/screenshots/vscode-source-control.png)
+
+![After committing and pushing from VS Code: clean changes and the commit graph](../assets/screenshots/vscode-git-pushed.png)
