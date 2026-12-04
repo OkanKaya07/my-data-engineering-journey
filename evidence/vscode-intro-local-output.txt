@@ -1,0 +1,38 @@
+VS CODE INTRO - ACTUAL DUCKDB CLI OUTPUT
+Data: bundled historical 500-row extract; not the full MotherDuck database.
+Runner: scripts/run_vscode_intro.py
+DuckDB: v1.5.6 (Variegata) 069cc9f9b5
+
+.mode markdown
+-- Start DuckDB from the repository root before reading this file.
+CREATE OR REPLACE TEMP TABLE job_postings_fact AS
+SELECT * FROM read_csv_auto('data/job_postings_sample.csv');
+
+-- VS Code Intro: save a SQL file and run complete statements.
+-- My first check does not need a database table.
+SELECT 42 AS answer;
+| answer |
+|-------:|
+| 42     |
+
+-- This table uses the bundled historical 500-row course extract.
+-- Run sql/setup/04-local-sample.sql first when starting a fresh session.
+SELECT
+    job_id,
+    job_title_short,
+    job_location,
+    job_via
+FROM job_postings_fact
+WHERE job_title_short = 'Data Analyst'
+ORDER BY job_id
+LIMIT 5;
+| job_id | job_title_short |  job_location  |      job_via      |
+|-------:|-----------------|----------------|-------------------|
+| 4593   | Data Analyst    | New York, NY   | via CareerBuilder |
+| 4594   | Data Analyst    | Washington, DC | via CareerBuilder |
+| 4595   | Data Analyst    | Fairfax, VA    | via CareerBuilder |
+| 4597   | Data Analyst    | Sunnyvale, CA  | via CareerBuilder |
+| 4598   | Data Analyst    | Torrance, CA   | via Recruit.net   |
+
+-- I kept the original column names above so I can read each result easily.
+-- Saving a file does not run it: the editor and database are separate.
