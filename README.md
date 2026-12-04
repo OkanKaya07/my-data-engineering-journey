@@ -2,7 +2,7 @@
 
 I'm Okan, an Industrial Mathematics master's student at TU Dortmund. I'm following Luke Barousse's [Data Engineer Bootcamp](https://www.youtube.com/watch?v=ol9_NnC9-cc) and keeping a record of what I try in MotherDuck.
 
-For now, this repository follows **my saved MotherDuck notebooks**. Each page has a short “What I learned” section, the SQL cells in their original order, English explanations and real screenshots from MotherDuck. I keep the column names on separate lines, the same way I write them in my notebooks.
+This repository follows **my saved MotherDuck notebooks and local course practice**. Each notebook page has a short “What I learned” section, the SQL cells in their original order, English explanations and real screenshots from MotherDuck. I keep the column names on separate lines, the same way I write them in my notebooks.
 
 ## My notebooks
 
@@ -30,6 +30,12 @@ Start with a notebook page to read the query and its explanation together. The S
 ## Git Bash practice
 
 Alongside SQL, I practised navigating folders, creating files and reading them from Git Bash. The [practice script](terminal/practice.sh) and [actual command output](terminal/session.txt) are saved separately from the MotherDuck notebooks.
+
+## VS Code practice
+
+I moved a small SQL exercise into VS Code, selected Git Bash for this workspace and configured a SQL-only selection shortcut. The [VS Code Intro notes](notes/08-vscode-intro.md) explain the setup, the query, and the difference between saving and executing SQL. They include actual screenshots and [saved DuckDB output](evidence/vscode-intro-local-output.txt).
+
+MotherDuck currently rejects the cloud connection because the account trial ended. This lesson uses the existing historical local extract instead; no cloud result is claimed. Run `python scripts/run_vscode_intro.py` from the repository root to reproduce it.
 
 ## About the examples
 

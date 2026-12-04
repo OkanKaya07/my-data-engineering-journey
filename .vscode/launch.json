@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run VS Code Intro SQL (DuckDB CLI)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/run_vscode_intro.py",
+      "console": "internalConsole",
+      "cwd": "${workspaceFolder}",
+      "justMyCode": true
+    }
+  ]
+}
