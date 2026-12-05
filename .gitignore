@@ -2,6 +2,8 @@
 __pycache__/
 .venv/
 .env
+.env.*
+*.py[cod]
 *.duckdb
 *.duckdb.wal
 *.db

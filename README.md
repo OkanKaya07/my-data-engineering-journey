@@ -42,3 +42,31 @@ MotherDuck currently rejects the cloud connection because the account trial ende
 These are course exercises and saved learning notes. Screenshots show actual queries run against the full **historical course database**; they are not current job-market or salary research. A visible result grid can be a preview rather than the full matching dataset. The public setup example leaves out the course share identifier.
 
 The notes use the [course video](https://www.youtube.com/watch?v=ol9_NnC9-cc), its English transcript and my saved notebooks. [Luke’s SQL course repository](https://github.com/lukebarousse/SQL_Data_Engineering_Course) is the upstream reference. My notes were edited with AI assistance and checked against the saved SQL and observed results. No transcript, slides or full database dump is included.
+
+## My own Conda environment
+
+The independent Desktop folder and Conda environment are both named **My-Data-Engineering-Journey**. The environment is stored by Anaconda, while `environment.yml` is its portable recipe. It is separate from the six portfolio project environments.
+
+Open this folder in VS Code, choose **Terminal → New Terminal** and run these commands from its root (Anaconda Prompt / a Conda-enabled terminal):
+
+```bat
+conda env create -f environment.yml
+conda activate My-Data-Engineering-Journey
+python validate_setup.py
+python run.py
+python run.py --show
+```
+
+Create once; on future visits use only `conda activate My-Data-Engineering-Journey`. Use **Python: Select Interpreter** in the command palette to select this same environment. Confirm with `python -c "import sys; print(sys.executable)"`. A previously open terminal can still have another interpreter, so open a new one after selection.
+
+`run.py` uses the Python DuckDB package directly, so the reproducible local exercise does not require the separate DuckDB executable, a MotherDuck account or an access token. It reads the bundled historical 500-row extract, executes the saved SQL lesson and plots role counts in that small extract. These are sample counts, not current job-market estimates. The earlier CLI lesson remains available and does require the DuckDB CLI on PATH. The Conda recipe's DuckDB version is pinned for reproducible local SQL; it does not change the separately installed CLI.
+
+For the notebooks, run `jupyter lab` and select this environment's Python kernel. If Conda is not recognized in the VS Code terminal, run `conda init cmd.exe` in Anaconda Prompt and reopen the terminal (or `conda init bash` for Git Bash). Never publish tokens or `.env` files.
+
+To update later: `conda env update -f environment.yml --prune`. To leave: `conda deactivate`.
+
+## Environment check in VS Code
+
+The terminal run below checked all seven independent environments. This project also has its own detailed [verification log](verification.txt).
+
+![Project environment and successful terminal checks](docs/vscode-environment.png)
