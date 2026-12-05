@@ -52,7 +52,6 @@ Open this folder in VS Code, choose **Terminal → New Terminal** and run these 
 ```bat
 conda env create -f environment.yml
 conda activate My-Data-Engineering-Journey
-python validate_setup.py
 python run.py
 python run.py --show
 ```
