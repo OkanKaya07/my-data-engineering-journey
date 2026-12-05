@@ -13,3 +13,5 @@ dependencies:
       - nbformat==5.10.4
       - nbclient==0.10.2
       - jupyterlab==4.3.8
+      - ruff==0.17.6
+      - pyarrow==26.0.1
