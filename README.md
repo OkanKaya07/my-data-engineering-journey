@@ -66,6 +66,6 @@ To update later: `conda env update -f environment.yml --prune`. To leave: `conda
 
 ## Environment check in VS Code
 
-The terminal run below checked all seven independent environments. This project also has its own detailed [verification log](verification.txt).
+The terminal run below checked all seven independent environments.
 
 ![Project environment and successful terminal checks](docs/vscode-environment.png)
