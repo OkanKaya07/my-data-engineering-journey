@@ -1,0 +1,15 @@
+Python: <conda-env>/My-Data-Engineering-Journey/python.exe
+DuckDB: 1.4.2
+PASS: SQL, plotting and notebook imports
+
+Python: <conda-env>/My-Data-Engineering-Journey/python.exe
+ answer
+     42
+ job_id job_title_short   job_location           job_via
+   4593    Data Analyst   New York, NY via CareerBuilder
+   4594    Data Analyst Washington, DC via CareerBuilder
+   4595    Data Analyst    Fairfax, VA via CareerBuilder
+   4597    Data Analyst  Sunnyvale, CA via CareerBuilder
+   4598    Data Analyst   Torrance, CA   via Recruit.net
+PASS: local sample SQL and chart
+
