@@ -3,6 +3,31 @@
   "python.terminal.activateEnvironment": true,
   "editor.wordWrap": "on",
   "[sql]": {
+    "editor.defaultFormatter": "mtxr.sqltools",
     "editor.tabSize": 4
-  }
+  },
+  "python.analysis.typeCheckingMode": "basic",
+  "python.analysis.diagnosticMode": "openFilesOnly",
+  "ruff.importStrategy": "fromEnvironment",
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.ruff_cache": true
+  },
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true
+  },
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestEnabled": false,
+  "sqltools.connections": [
+    {
+      "name": "Local learning sample",
+      "driver": "DuckDB",
+      "connectionMethod": "Local File",
+      "accessMode": "Read Only",
+      "database": "${workspaceFolder:my-data-engineering-journey}/data/local/learning.duckdb",
+      "id": "local-learning-sample"
+    }
+  ],
+  "sqltools.useNodeRuntime": true
 }

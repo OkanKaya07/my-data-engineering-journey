@@ -7,3 +7,5 @@ __pycache__/
 *.duckdb
 *.duckdb.wal
 *.db
+.ruff_cache/
+data/local/
