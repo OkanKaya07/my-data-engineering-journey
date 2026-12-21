@@ -95,7 +95,7 @@ Then, inside DuckDB, run one lesson at a time:
 
 .maxrows changes how many rows the CLI displays; SQL LIMIT changes how many rows the query returns. The saved files use bounded previews for formerly unbounded exploration. Comments explain where removing LIMIT would restore the full result.
 
-All three files were executed from VS Code's integrated Git Bash terminal with DuckDB CLI 1.5.6 and completed with exit code 0. The output files contain the executed statements and actual results; large metadata results use the CLI's display limit. The screenshots display the results from direct DuckDB reruns beside the SQL in VS Code. The capture excludes the mouse pointer without changing the system cursor.
+I ran these three SQL files in VS Code using Git Bash and DuckDB CLI 1.5.6. The output files contain the executed statements and actual results; large metadata results use the CLI's display limit. The screenshots display the results from direct DuckDB reruns beside the SQL in VS Code.
 
 ## Reference
 

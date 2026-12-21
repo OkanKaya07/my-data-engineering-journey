@@ -8,7 +8,7 @@ Clone or download this repository, then use **File → Open Folder** in VS Code.
 
 ## 2. Create the Conda environment once
 
-The recipe follows the same layout as my PDE projects: a project name, the `conda-forge` channel and a direct dependency list. The packages here are for SQL, notebooks and data analysis. PyArrow uses the official Python wheel in the small pip section to avoid a Windows DLL conflict encountered with the Conda build. Conda stores the installed environment separately; the YAML file stays in the project so someone else can recreate it.
+The dependencies for these exercises are listed in `environment.yml`.
 
 Open **Terminal → New Terminal** and run:
 

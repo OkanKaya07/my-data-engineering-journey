@@ -4,8 +4,8 @@ Open this project folder, select its named Conda interpreter, then activate the 
 
 - **Python + Pylance:** completions, function docstrings and basic type diagnostics.
 - **Jupyter:** choose this environment as the kernel when using notebooks. Notebook dependencies remain separate from the Python script workflow.
-- **Ruff:** format Python on save and check serious code errors. This starting rule set is deliberately narrow; it is not a full code-quality or data-quality audit.
-- **SQLTools:** local SQL connections and result grids. SQLTools is configured to use Node.js from PATH (Node.js is installed on this computer; another computer needs a supported Node.js installation).
+- **Ruff:** format Python on save and check serious code errors. The rules catch syntax errors and a few common mistakes.
+- **SQLTools:** local SQL connections and result grids. SQLTools needs Node.js on PATH.
 - **Rainbow CSV:** inspect CSV columns and saved reports.
 - **Terminal → Run Task:** run the project, show its chart, check code, check formatting or format Python files. Tasks explicitly use this project's Conda environment.
 
