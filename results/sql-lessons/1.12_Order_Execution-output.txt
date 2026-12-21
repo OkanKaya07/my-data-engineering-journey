@@ -1,0 +1,421 @@
+-- 1.12 | SQL order of execution
+-- My question: which companies posted more than 3,000 jobs in the US?
+-- This is the historical course dataset, not today's job market.
+-- Written order: SELECT, FROM/JOIN, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT.
+-- Logical order: FROM/JOIN -> WHERE -> GROUP BY -> HAVING -> SELECT
+--                -> ORDER BY -> LIMIT.
+-- The optimizer may use a different physical plan with the same meaning.
+
+-- My first attempt mixed a company name with COUNT without grouping.
+-- It raises a binder error because SQL cannot choose one name for all rows.
+-- Kept as a commented learning example so the whole file can run safely:
+-- SELECT cd.name AS company_name, COUNT(jpf.*) AS postings_count
+-- FROM job_postings_fact AS jpf
+-- LEFT JOIN company_dim AS cd ON jpf.company_id = cd.company_id;
+
+-- Step 1: GROUP BY creates one group per company name.
+-- COUNT(job_id) counts job records; job_id is non-null in this table.
+-- LIMIT is only a preview here. Remove it to inspect all company groups.
+SELECT
+    cd.name AS company_name,
+    COUNT(jpf.job_id) AS postings_count
+FROM job_postings_fact AS jpf
+LEFT JOIN company_dim AS cd
+    ON jpf.company_id = cd.company_id
+GROUP BY cd.name
+ORDER BY postings_count DESC, company_name
+LIMIT 10;
+┌─────────────────────┬────────────────┐
+│    company_name     │ postings_count │
+│       varchar       │     int64      │
+├─────────────────────┼────────────────┤
+│ beBee Careers       │          32224 │
+│ Emprego             │           6669 │
+│ Dice                │           6568 │
+│ Capital One         │           6332 │
+│ Amazon              │           6204 │
+│ Listopro            │           5109 │
+│ Harnham             │           4993 │
+│ Insight Global      │           4693 │
+│ Booz Allen Hamilton │           4678 │
+│ Walmart             │           4014 │
+└─────────────────────┴────────────────┘
+  10 rows                    2 columns
+
+-- Step 2: WHERE filters individual jobs before aggregation.
+-- Only United States postings contribute to each company's count.
+SELECT
+    cd.name AS company_name,
+    COUNT(jpf.job_id) AS postings_count
+FROM job_postings_fact AS jpf
+LEFT JOIN company_dim AS cd
+    ON jpf.company_id = cd.company_id
+WHERE jpf.job_country = 'United States'
+GROUP BY cd.name
+ORDER BY postings_count DESC, company_name
+LIMIT 10;
+┌─────────────────────┬────────────────┐
+│    company_name     │ postings_count │
+│       varchar       │     int64      │
+├─────────────────────┼────────────────┤
+│ beBee Careers       │          10507 │
+│ Capital One         │           5765 │
+│ Dice                │           5491 │
+│ Booz Allen Hamilton │           4156 │
+│ Insight Global      │           3757 │
+│ Walmart             │           3391 │
+│ Jobs via Dice       │           3312 │
+│ SynergisticIT       │           3258 │
+│ Robert Half         │           2886 │
+│ VirtualVocations    │           2770 │
+└─────────────────────┴────────────────┘
+  10 rows                    2 columns
+
+-- Step 3: HAVING filters groups after COUNT has been calculated.
+-- WHERE COUNT(...) > 3000 would be in the wrong logical stage.
+SELECT
+    cd.name AS company_name,
+    COUNT(jpf.job_id) AS postings_count
+FROM job_postings_fact AS jpf
+LEFT JOIN company_dim AS cd
+    ON jpf.company_id = cd.company_id
+WHERE jpf.job_country = 'United States'
+GROUP BY cd.name
+HAVING COUNT(jpf.job_id) > 3000;
+┌─────────────────────┬────────────────┐
+│    company_name     │ postings_count │
+│       varchar       │     int64      │
+├─────────────────────┼────────────────┤
+│ Insight Global      │           3757 │
+│ Walmart             │           3391 │
+│ beBee Careers       │          10507 │
+│ Booz Allen Hamilton │           4156 │
+│ SynergisticIT       │           3258 │
+│ Dice                │           5491 │
+│ Jobs via Dice       │           3312 │
+│ Capital One         │           5765 │
+└─────────────────────┴────────────────┘
+
+-- Step 4: ORDER BY ranks the surviving company groups.
+-- A secondary sort on the name makes ties easier to compare.
+SELECT
+    cd.name AS company_name,
+    COUNT(jpf.job_id) AS postings_count
+FROM job_postings_fact AS jpf
+LEFT JOIN company_dim AS cd
+    ON jpf.company_id = cd.company_id
+WHERE jpf.job_country = 'United States'
+GROUP BY cd.name
+HAVING COUNT(jpf.job_id) > 3000
+ORDER BY postings_count DESC, company_name;
+┌─────────────────────┬────────────────┐
+│    company_name     │ postings_count │
+│       varchar       │     int64      │
+├─────────────────────┼────────────────┤
+│ beBee Careers       │          10507 │
+│ Capital One         │           5765 │
+│ Dice                │           5491 │
+│ Booz Allen Hamilton │           4156 │
+│ Insight Global      │           3757 │
+│ Walmart             │           3391 │
+│ Jobs via Dice       │           3312 │
+│ SynergisticIT       │           3258 │
+└─────────────────────┴────────────────┘
+
+-- Step 5: LIMIT is applied after sorting: these are the top ten groups.
+-- There may be fewer than ten if fewer companies pass HAVING.
+-- This follows the lesson's grouping by name. Different company IDs with
+-- the same name are combined; group by company_id too to separate entities.
+SELECT
+    cd.name AS company_name,
+    COUNT(jpf.job_id) AS postings_count
+FROM job_postings_fact AS jpf
+LEFT JOIN company_dim AS cd
+    ON jpf.company_id = cd.company_id
+WHERE jpf.job_country = 'United States'
+GROUP BY cd.name
+HAVING COUNT(jpf.job_id) > 3000
+ORDER BY postings_count DESC, company_name
+LIMIT 10;
+┌─────────────────────┬────────────────┐
+│    company_name     │ postings_count │
+│       varchar       │     int64      │
+├─────────────────────┼────────────────┤
+│ beBee Careers       │          10507 │
+│ Capital One         │           5765 │
+│ Dice                │           5491 │
+│ Booz Allen Hamilton │           4156 │
+│ Insight Global      │           3757 │
+│ Walmart             │           3391 │
+│ Jobs via Dice       │           3312 │
+│ SynergisticIT       │           3258 │
+└─────────────────────┴────────────────┘
+
+-- EXPLAIN shows the planned operators without executing this SELECT.
+-- Read scan/filter, join, aggregation, group filter and TOP_N together.
+-- A pushed-down filter is an optimization, not a change to SQL semantics.
+EXPLAIN
+SELECT
+    cd.name AS company_name,
+    COUNT(jpf.job_id) AS postings_count
+FROM job_postings_fact AS jpf
+LEFT JOIN company_dim AS cd
+    ON jpf.company_id = cd.company_id
+WHERE jpf.job_country = 'United States'
+GROUP BY cd.name
+HAVING COUNT(jpf.job_id) > 3000
+ORDER BY postings_count DESC, company_name
+LIMIT 10;
+
+┌─────────────────────────────┐
+│┌───────────────────────────┐│
+││       Physical Plan       ││
+│└───────────────────────────┘│
+└─────────────────────────────┘
+┌───────────────────────────┐
+│    DOWNLOAD_SOURCE (L)    │
+│    ────────────────────   │
+│          md_type:         │
+│      DOWNLOAD_SOURCE      │
+│                           │
+│        bridge_id: 1       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│  BATCH_DOWNLOAD_SINK (R)  │
+│    ────────────────────   │
+│          md_type:         │
+│    BATCH_DOWNLOAD_SINK    │
+│                           │
+│        bridge_id: 1       │
+│       parallel: true      │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         TOP_N (R)         │
+│    ────────────────────   │
+│          Top: 10          │
+│                           │
+│         Order By:         │
+│   count(jpf.job_id) DESC  │
+│       cd."name" ASC       │
+│                           │
+│          ~10 rows         │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         FILTER (R)        │
+│    ────────────────────   │
+│   (count(job_id) > 3000)  │
+│                           │
+│          ~33 rows         │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│     HASH_GROUP_BY (R)     │
+│    ────────────────────   │
+│         Groups: #0        │
+│   Aggregates: count(#1)   │
+│                           │
+│         ~166 rows         │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│       PROJECTION (R)      │
+│    ────────────────────   │
+│            name           │
+│           job_id          │
+│                           │
+│       ~215,940 rows       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│       HASH_JOIN (R)       │
+│    ────────────────────   │
+│      Join Type: RIGHT     │
+│                           │
+│        Conditions:        ├──────────────┐
+│  company_id = company_id  │              │
+│                           │              │
+│       ~215,940 rows       │              │
+└─────────────┬─────────────┘              │
+┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+│        SEQ_SCAN (R)       ││        SEQ_SCAN (R)       │
+│    ────────────────────   ││    ────────────────────   │
+│           Table:          ││           Table:          │
+│ data_jobs.main.company_dim││       data_jobs.main      │
+│                           ││     .job_postings_fact    │
+│   Type: Sequential Scan   ││                           │
+│                           ││   Type: Sequential Scan   │
+│        Projections:       ││                           │
+│         company_id        ││        Projections:       │
+│            name           ││         company_id        │
+│                           ││           job_id          │
+│                           ││                           │
+│                           ││          Filters:         │
+│                           ││   (job_country = 'United  │
+│                           ││          States')         │
+│                           ││                           │
+│       ~215,940 rows       ││        ~9,735 rows        │
+└───────────────────────────┘└───────────────────────────┘
+
+-- EXPLAIN ANALYZE really executes the query and adds measured timings
+-- and row counts. Timings depend on caches, hardware and cloud conditions.
+-- I only use it on the read-only SELECT below, not on data-changing SQL.
+EXPLAIN ANALYZE
+SELECT
+    cd.name AS company_name,
+    COUNT(jpf.job_id) AS postings_count
+FROM job_postings_fact AS jpf
+LEFT JOIN company_dim AS cd
+    ON jpf.company_id = cd.company_id
+WHERE jpf.job_country = 'United States'
+GROUP BY cd.name
+HAVING COUNT(jpf.job_id) > 3000
+ORDER BY postings_count DESC, company_name
+LIMIT 10;
+┌─────────────────────────────────────┐
+│┌───────────────────────────────────┐│
+││    Query Profiling Information    ││
+│└───────────────────────────────────┘│
+└─────────────────────────────────────┘
+EXPLAIN ANALYZE SELECT     cd.name AS company_name,     COUNT(jpf.job_id) AS postings_count FROM job_postings_fact AS jpf LEFT JOIN company_dim AS cd     ON jpf.company_id = cd.company_id WHERE jpf.job_country = 'United States' GROUP BY cd.name HAVING COUNT(jpf.job_id) > 3000 ORDER BY postings_count DESC, company_name LIMIT 10;
+┌────────────────────────────────────────────────┐
+│┌──────────────────────────────────────────────┐│
+││              Total Time: 0.0839s             ││
+│└──────────────────────────────────────────────┘│
+└────────────────────────────────────────────────┘
+┌───────────────────────────┐
+│           QUERY           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         EXTENSION         │
+│    ────────────────────   │
+│          md_type:         │
+│   HYBRID_STATS_COLLECTOR  │
+│                           │
+│                           │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│      EXPLAIN_ANALYZE      │
+│    ────────────────────   │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         EXTENSION         │
+│    ────────────────────   │
+│          md_type:         │
+│       HYBRID_RUNNER       │
+│                           │
+│                           │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         EXTENSION         │
+│    ────────────────────   │
+│          md_type:         │
+│      DOWNLOAD_SOURCE      │
+│                           │
+│        bridge_id: 1       │
+│                           │
+│                           │
+│                           │
+│           8 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         EXTENSION         │
+│    ────────────────────   │
+│          md_type:         │
+│    BATCH_DOWNLOAD_SINK    │
+│                           │
+│        bridge_id: 1       │
+│       parallel: true      │
+│                           │
+│                           │
+│                           │
+│           0 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│           TOP_N           │
+│    ────────────────────   │
+│          Top: 10          │
+│                           │
+│         Order By:         │
+│   count(jpf.job_id) DESC  │
+│       cd."name" ASC       │
+│                           │
+│                           │
+│                           │
+│           8 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│           FILTER          │
+│    ────────────────────   │
+│   (count(job_id) > 3000)  │
+│                           │
+│                           │
+│                           │
+│           8 rows          │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│       HASH_GROUP_BY       │
+│    ────────────────────   │
+│         Groups: #0        │
+│   Aggregates: count(#1)   │
+│                           │
+│                           │
+│                           │
+│        57,752 rows        │
+│           0.02s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│            name           │
+│           job_id          │
+│                           │
+│                           │
+│                           │
+│        464,483 rows       │
+│           0.00s           │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         HASH_JOIN         │
+│    ────────────────────   │
+│      Join Type: RIGHT     │
+│                           │
+│        Conditions:        │
+│  company_id = company_id  ├──────────────┐
+│                           │              │
+│                           │              │
+│                           │              │
+│        464,483 rows       │              │
+│           0.04s           │              │
+└─────────────┬─────────────┘              │
+┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+│         TABLE_SCAN        ││         TABLE_SCAN        │
+│    ────────────────────   ││    ────────────────────   │
+│           Table:          ││           Table:          │
+│ data_jobs.main.company_dim││       data_jobs.main      │
+│                           ││     .job_postings_fact    │
+│   Type: Sequential Scan   ││                           │
+│                           ││   Type: Sequential Scan   │
+│        Projections:       ││                           │
+│         company_id        ││        Projections:       │
+│            name           ││         company_id        │
+│                           ││           job_id          │
+│      Dynamic Filters:     ││                           │
+│ ((company_id >= 4593) AND ││          Filters:         │
+│  (company_id <= 1620479)) ││   (job_country = 'United  │
+│                           ││          States')         │
+│                           ││                           │
+│                           ││                           │
+│                           ││                           │
+│           0.02s           ││        464,483 rows       │
+│          (0.02s)          ││           0.01s           │
+└───────────────────────────┘└───────────────────────────┘
