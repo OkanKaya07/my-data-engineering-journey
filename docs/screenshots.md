@@ -25,7 +25,7 @@ These captures show the tools used for the lessons. Query previews and the local
 | Local tools | [SQLTools query and Ruff check](vscode-data-tools.png) |
 | Git workflow | [Staged changes](../assets/screenshots/vscode-source-control.png) · [Committed state](../assets/screenshots/vscode-git-pushed.png) |
 
-The older Git workflow captures show messages as they were at capture time. The current commit history uses messages without an initial “I”.
+The Git workflow captures are refreshed with the updated commit history.
 
 ### 1.10: data modelling
 
