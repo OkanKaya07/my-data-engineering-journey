@@ -4,6 +4,15 @@ I'm Okan, an Industrial Mathematics master's student at TU Dortmund. I'm followi
 
 This repository follows **my saved MotherDuck notebooks and local course practice**. Each notebook page has a short “What I learned” section, the SQL cells in their original order, English explanations and real screenshots from MotherDuck. I keep the column names on separate lines, the same way I write them in my notebooks.
 
+## Data modelling, JOINs and execution order
+
+My VS Code lessons **1.10, 1.11 and 1.12** now include English SQL comments, executed MotherDuck results and cursor-free screenshots showing the code and terminal together.
+
+- [Read my explanations, table relationships and SQL processing diagram](docs/data-modelling-joins-execution.md).
+- [Open the three SQL lesson files](sql/lessons) or [inspect the actual terminal output](results/sql-lessons).
+
+![Data modelling code and terminal output in VS Code](assets/screenshots/sql-lessons/1.10-code-output.png)
+
 ## My notebooks
 
 | Notebook | SQL cells | Number of saved cells |
